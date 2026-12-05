@@ -1,0 +1,87 @@
+{
+  "$schema": "https://getcomposer.org/schema.json",
+  "name": "kirchdev/laravel-lexware-office",
+  "description": "Lexware Office (formerly lexoffice) API client for Laravel: typed resources, rate limiting, retries, and verified webhooks.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "laravel",
+    "lexware",
+    "lexware-office",
+    "lexoffice",
+    "accounting",
+    "invoicing",
+    "api-client",
+    "webhooks"
+  ],
+  "authors": [
+    {
+      "name": "Titus Kirch",
+      "email": "titus.kirch@kirch.dev",
+      "homepage": "https://kirch.dev",
+      "role": "Developer"
+    }
+  ],
+  "homepage": "https://github.com/kirchDev/laravel-lexware-office",
+  "support": {
+    "issues": "https://github.com/kirchDev/laravel-lexware-office/issues",
+    "source": "https://github.com/kirchDev/laravel-lexware-office"
+  },
+  "require": {
+    "php": "^8.4",
+    "ext-openssl": "*",
+    "illuminate/cache": "^13.0",
+    "illuminate/contracts": "^13.0",
+    "illuminate/events": "^13.0",
+    "illuminate/http": "^13.0",
+    "illuminate/routing": "^13.0",
+    "illuminate/support": "^13.0",
+    "spatie/laravel-package-tools": "^1.93.1"
+  },
+  "require-dev": {
+    "larastan/larastan": "^3.9",
+    "laravel/pint": "^1.29",
+    "orchestra/testbench": "^11.0",
+    "pestphp/pest": "^5.0",
+    "pestphp/pest-plugin-laravel": "^5.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "KirchDev\\LexwareOffice\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "KirchDev\\LexwareOffice\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "vendor/bin/pest",
+    "test:fast": "vendor/bin/pest --compact --parallel",
+    "test:coverage": [
+      "Composer\\Config::disableProcessTimeout",
+      "@php -d pcov.directory=src vendor/bin/pest --compact --coverage --min=0"
+    ],
+    "pint": "vendor/bin/pint --test",
+    "pint:fix": "vendor/bin/pint",
+    "larastan": "vendor/bin/phpstan analyse --memory-limit=512M"
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-main": "0.x-dev"
+    },
+    "laravel": {
+      "providers": [
+        "KirchDev\\LexwareOffice\\LexwareOfficeServiceProvider"
+      ]
+    }
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

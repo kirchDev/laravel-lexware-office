@@ -1,0 +1,14 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    configDirectories:
+        - %currentWorkingDirectory%/config
+    level: 7
+    paths:
+        - src
+        - routes
+        - config
+    parallel:
+        maximumNumberOfProcesses: 1
+    treatPhpDocTypesAsCertain: false
