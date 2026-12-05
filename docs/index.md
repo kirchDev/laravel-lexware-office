@@ -1,14 +1,12 @@
 ---
 title: Documentation
-description: Why the scaffold meta layer is built the way it is — the reasoning its files and AGENTS.md leave out.
-icon: lucide:book-open-text
+description: Guides for integrating the Lexware Office API with Laravel.
+navigation: false
 ---
 
-The rules live in [`AGENTS.md`](https://github.com/TitusKirch/scaffold/blob/main/AGENTS.md)
-and in the files themselves; setting a new repo up is the
-[README](https://github.com/TitusKirch/scaffold#readme)'s job. These pages hold
-what neither can state: why each default is set the way it is, and what was
-rejected along the way.
+Install the client and create your first contact using the [quick start](https://github.com/kirchDev/laravel-lexware-office#-quick-start).
+
+Workers sharing an API key share a pacing counter for each Unix second. Each counter has a two-second TTL. The client checks the original pacing deadline before every cache operation. If the counter expires or the second changes between initialization and increment, the client tries the current window within that deadline. Custom and failover stores must preserve expiry even when an increment reaches an expired key. [Pacing contract](https://github.com/kirchDev/laravel-lexware-office/blob/dev/CONVENTIONS.md#shared-fixed-window-pacing)
 
 ::page-cards
 ::
