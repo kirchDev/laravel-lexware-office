@@ -29,11 +29,9 @@ final readonly class WebhookController
         $key = $this->publicKey();
         // Keep member order, escapes and spaces inside strings exactly as received.
         $compact = preg_replace('~"(?:[^"\\\\]++|\\\\.)*+"(*SKIP)(*F)|[ \t\r\n]++~', '', $body);
-        // PHP 8.4 uses PKCS#1 v1.5 for RSA. PHP 8.5 also exposes the padding argument.
         abort_if($compact === null, 401);
-        $verified = PHP_VERSION_ID >= 80500
-            ? openssl_verify($compact, $signature, $key, OPENSSL_ALGO_SHA512, OPENSSL_PKCS1_PADDING)
-            : openssl_verify($compact, $signature, $key, OPENSSL_ALGO_SHA512);
+        // RSA keys verify with PKCS#1 v1.5 padding, which is openssl_verify's default.
+        $verified = openssl_verify($compact, $signature, $key, OPENSSL_ALGO_SHA512);
         abort_unless($verified === 1, 401);
 
         try {
