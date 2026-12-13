@@ -1,6 +1,9 @@
 <div align="center">
 
-# 📦 laravel-lexware-office
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/_assets/brand/wordmark-dark.svg">
+  <img alt="laravel-lexware-office" src="docs/_assets/brand/wordmark.svg" height="40">
+</picture>
 
 **Lexware Office (formerly lexoffice) API client for Laravel: typed resources, rate limiting, retries, and verified webhooks.**
 
@@ -69,6 +72,10 @@ The default gateway is `https://api.lexware.io`. Set `LEXWARE_OFFICE_CACHE_STORE
 ## 🤝 Contributing
 
 Target `dev` and run the full gate locally. HTTP tests run against shared fixtures and the official signed webhook example. [Development setup](CONTRIBUTING.md)
+
+## 🎨 Assets & Branding
+
+The [wordmark](docs/_assets/brand/wordmark.svg) pairs an [AI-generated image mark](docs/_assets/brand/mark.svg) (placeholder artwork) with lettering set in Geist Bold. [Branding details](docs/2.contributing/3.branding.md)
 
 ## 🛣️ Versioning
 
