@@ -2,12 +2,8 @@
   "name": "laravel-lexware-office",
   "segments": [
     {
-      "text": "laravel-",
+      "text": "laravel-lexware-office",
       "color": "text"
-    },
-    {
-      "text": "lexware-office",
-      "color": "accent"
     }
   ],
   "colors": {
