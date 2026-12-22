@@ -79,7 +79,7 @@ The [wordmark](docs/_assets/brand/wordmark.svg) pairs an [AI-generated image mar
 
 ## 🛣️ Versioning
 
-Releases follow [Semantic Versioning](https://semver.org/) through [release-please](https://github.com/googleapis/release-please). The first release creates the changelog.
+Releases follow [Semantic Versioning](https://semver.org/) through [bumpthis](https://github.com/kirchDev/bumpthis). The first release creates the changelog.
 
 ## 📄 License
 
