@@ -7,11 +7,6 @@ use KirchDev\LexwareOffice\Enums\EventType;
 use KirchDev\LexwareOffice\Events\ContactCreated;
 use KirchDev\LexwareOffice\Events\WebhookReceived;
 
-function signatureFixture(): string
-{
-    return preg_replace('/\s+/', '', file_get_contents(__DIR__.'/../fixtures/webhook-signature.txt'));
-}
-
 it('answers the subscription TLS probe without dispatching', function () {
     Event::fake();
     $this->call('HEAD', '/hooks/accounting')->assertNoContent();
