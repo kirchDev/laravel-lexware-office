@@ -9,6 +9,8 @@ use KirchDev\LexwareOffice\Data\Quotation;
 
 final readonly class Quotations extends SalesVouchers
 {
+    use RendersDocuments;
+
     protected const string PATH = 'quotations';
 
     public function get(string $id): Quotation
