@@ -22,6 +22,11 @@ function fixtureData(string $name): array
     return json_decode(fixtureBody($name), true, flags: JSON_THROW_ON_ERROR);
 }
 
+function signatureFixture(): string
+{
+    return preg_replace('/\s+/', '', file_get_contents(__DIR__.'/fixtures/webhook-signature.txt'));
+}
+
 function expectCall(string $method, string $path): Request
 {
     $request = Http::recorded()->last()[0];
