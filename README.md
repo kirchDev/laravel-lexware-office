@@ -71,6 +71,16 @@ foreach ($contacts->list(name: 'Musterfrau', customer: true) as $match) {
 
 The default gateway is `https://api.lexware.io`. Set `LEXWARE_OFFICE_CACHE_STORE` to a shared cache that supports atomic add and increment for all workers using the same API key. To publish the configuration, run `php artisan vendor:publish --tag=lexware-office-config`. [Configuration](config/lexware-office.php)
 
+## 🧭 Laravel Boost
+
+The package ships a short [guideline](resources/boost/guidelines/core.blade.php) and the [lexware-office-development skill](resources/boost/skills/lexware-office-development/SKILL.md) for invoice reads, exact amounts, retries and verified webhooks. You can also read the skill directly.
+
+1. If your application doesn't have [Laravel Boost](https://laravel.com/docs/13.x/boost) yet, run `composer require laravel/boost --dev`.
+2. Run `php artisan boost:install` in the application, even if you previously installed Boost. Enable **guidelines** and **skills**, select **kirchdev/laravel-lexware-office** in the third-party package list and choose your agent.
+3. Check discovery with `php artisan boost:list-skills`. Look for `lexware-office-development` in your agent's skills directory to confirm installation.
+
+Run `php artisan boost:update` to refresh the selected resources after upgrades.
+
 ## 🤝 Contributing
 
 Target `dev` and run the full gate locally. HTTP tests run against shared fixtures and the official signed webhook example. [Development setup](CONTRIBUTING.md)
