@@ -1,5 +1,11 @@
 # Changelog
 
+# 0.3.0 (2026-12-29)
+
+## Features
+
+- **boost:** ship the Lexware Office development skill (#24, [43350aa](https://github.com/kirchdev/laravel-lexware-office/commit/43350aa611dad1e19c6a3e7f8b36dc4abe40094e)) [#12](https://github.com/kirchdev/laravel-lexware-office/issues/12)
+
 # 0.2.0 (2026-12-29)
 
 ## Features
