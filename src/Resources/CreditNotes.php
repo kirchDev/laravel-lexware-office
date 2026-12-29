@@ -9,6 +9,8 @@ use KirchDev\LexwareOffice\Data\CreditNote;
 
 final readonly class CreditNotes extends SalesVouchers
 {
+    use RendersDocuments;
+
     protected const string PATH = 'credit-notes';
 
     public function get(string $id): CreditNote

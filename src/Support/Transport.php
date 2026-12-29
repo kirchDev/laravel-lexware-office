@@ -37,12 +37,32 @@ final readonly class Transport
         return $this->object($this->request($method, $path, $query, body: $body === null ? null : Json::encode($body)));
     }
 
+    /**
+     * @template T of Record
+     *
+     * @param  class-string<T>  $class
+     * @return list<T>
+     */
+    public function list(string $path, string $class): array
+    {
+        $response = $this->request('GET', $path);
+        try {
+            $items = Json::list($response->body());
+        } catch (JsonException $e) {
+            throw new LexwareOfficeException('Expected a JSON array in the successful response.', $response->status(), previous: $e);
+        }
+        $json = new JsonResponse($response->status(), new stdClass);
+
+        return array_map(static fn ($item) => $json->item($class, $item), $items);
+    }
+
     public function delete(string $path): void
     {
         $this->request('DELETE', $path);
     }
 
-    public function upload(string $filename, string $contents): JsonResponse
+    /** @param array<string, string> $fields */
+    public function upload(string $filename, string $contents, string $path = 'files', array $fields = ['type' => 'voucher']): JsonResponse
     {
         if (strpbrk($filename, "\r\n\0") !== false) {
             throw new \InvalidArgumentException('Invalid multipart filename.');
@@ -58,10 +78,13 @@ final readonly class Transport
         };
         $quotedName = addcslashes($filename, '"\\');
         $multipart = "--{$boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{$quotedName}\"\r\n"
-            ."Content-Type: {$mime}\r\n\r\n{$contents}\r\n"
-            ."--{$boundary}\r\nContent-Disposition: form-data; name=\"type\"\r\n\r\nvoucher\r\n--{$boundary}--\r\n";
+            ."Content-Type: {$mime}\r\n\r\n{$contents}\r\n";
+        foreach ($fields as $name => $value) {
+            $multipart .= "--{$boundary}\r\nContent-Disposition: form-data; name=\"{$name}\"\r\n\r\n{$value}\r\n";
+        }
+        $multipart .= "--{$boundary}--\r\n";
 
-        return $this->object($this->request('POST', 'files', body: $multipart, contentType: 'multipart/form-data; boundary='.$boundary));
+        return $this->object($this->request('POST', $path, body: $multipart, contentType: 'multipart/form-data; boundary='.$boundary));
     }
 
     public function download(string $path, MediaType $accept): DownloadedFile

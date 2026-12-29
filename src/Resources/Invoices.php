@@ -9,6 +9,8 @@ use KirchDev\LexwareOffice\Data\Invoice;
 
 final readonly class Invoices extends SalesVouchers
 {
+    use RendersDocuments;
+
     protected const string PATH = 'invoices';
 
     public function get(string $id): Invoice

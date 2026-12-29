@@ -41,6 +41,7 @@ final readonly class Invoice extends Record
         public ?string $title = null,
         public ?string $introduction = null,
         public ?string $remark = null,
+        /** @deprecated Lexware will remove this field. Use the resource's download() instead. */
         public ?Document $files = null,
         public ?string $dueDate = null,
         public ?XRechnung $xRechnung = null,
