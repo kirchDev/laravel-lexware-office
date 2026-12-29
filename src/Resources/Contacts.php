@@ -21,7 +21,7 @@ final readonly class Contacts extends PagedResource
     /** @return LazyCollection<int, Contact> */
     public function list(?string $name = null, ?string $email = null, ?int $number = null, ?bool $customer = null, ?bool $vendor = null, int $size = 25): LazyCollection
     {
-        return $this->pages(Contact::class, ['name' => $name, 'email' => $email, 'number' => $number, 'customer' => $customer === null ? null : ($customer ? 'true' : 'false'), 'vendor' => $vendor === null ? null : ($vendor ? 'true' : 'false')], $size);
+        return $this->pages(Contact::class, ['name' => self::searchText($name), 'email' => self::searchText($email), 'number' => $number, 'customer' => self::flag($customer), 'vendor' => self::flag($vendor)], $size);
     }
 
     public function create(Contact $data): ActionResult
