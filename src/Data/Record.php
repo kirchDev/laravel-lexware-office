@@ -8,6 +8,7 @@ use BackedEnum;
 use JsonException;
 use KirchDev\LexwareOffice\Support\Json;
 use KirchDev\LexwareOffice\Support\ListOf;
+use KirchDev\LexwareOffice\Support\QuotedNumber;
 use ReflectionClass;
 use ReflectionNamedType;
 use stdClass;
@@ -48,6 +49,9 @@ abstract readonly class Record
             } else {
                 /** @var ReflectionNamedType $type */
                 $type = $parameter->getType();
+                if (is_string($value) && $parameter->getAttributes(QuotedNumber::class) !== []) {
+                    $value = new Decimal($value);
+                }
                 $fields[$name] = self::field($type->getName(), $value);
             }
         }

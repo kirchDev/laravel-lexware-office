@@ -14,6 +14,21 @@ final class Json
 {
     public static function object(string $json): stdClass
     {
+        $value = self::decode($json);
+
+        return $value instanceof stdClass ? $value : throw new JsonException('Expected a JSON object.');
+    }
+
+    /** @return list<mixed> */
+    public static function list(string $json): array
+    {
+        $value = self::decode($json);
+
+        return is_array($value) && array_is_list($value) ? $value : throw new JsonException('Expected a JSON array.');
+    }
+
+    private static function decode(string $json): mixed
+    {
         if (! json_validate($json)) {
             throw new JsonException('Invalid JSON.');
         }
@@ -29,9 +44,6 @@ final class Json
             }, $json
         );
         $value = json_decode($indexed ?? '', flags: JSON_THROW_ON_ERROR);
-        if (! $value instanceof stdClass) {
-            throw new JsonException('Expected a JSON object.');
-        }
         self::restoreNumbers($value, $tokens);
 
         return $value;

@@ -59,7 +59,9 @@ foreach ($contacts->list(name: 'Musterfrau', customer: true) as $match) {
 
 ## ✨ Features
 
-- **🧾 Sales documents** — Create draft or finalized invoices, quotations and credit notes. Download their PDF or supported e-invoice representation.
+- **🧾 Sales documents** — Create draft or finalized invoices, quotations, order confirmations, delivery notes and credit notes, and dunnings for an invoice. Read down payment invoices and recurring templates. Download the PDF or supported e-invoice representation.
+- **📚 Bookkeeping** — Create and update vouchers, attach receipts, search the voucherlist and read payments. [Bookkeeping guide](docs/1.guides/3.bookkeeping.md)
+- **🗂️ Reference data** — Read the profile, countries, posting categories, payment conditions and print layouts.
 - **📎 Files** — Upload voucher bytes as multipart data. Read the file ID and voucher ID from the accepted upload.
 - **🔢 Exact decimals** — Use `new Decimal('19.9900')` for amounts, tax rates and quantities. The client writes JSON numbers and preserves their precision when reading.
 - **⏱️ Shared rate limiting** — Workers sharing a cache coordinate requests per API key. The client handles throttling and temporary server failures. [Retry and configuration contract](CONVENTIONS.md#transport-and-errors)
