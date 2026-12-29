@@ -11,6 +11,17 @@ use KirchDev\LexwareOffice\Exceptions\LexwareOfficeException;
 
 abstract readonly class PagedResource extends Resource
 {
+    protected static function flag(?bool $value): ?string
+    {
+        return $value === null ? null : ($value ? 'true' : 'false');
+    }
+
+    /** Lexware matches these filters against HTML-encoded text. Existing entities stay as they are. */
+    protected static function searchText(?string $value): ?string
+    {
+        return $value === null ? null : preg_replace(['/&(?!(?:amp|lt|gt);)/', '/</', '/>/'], ['&amp;', '&lt;', '&gt;'], $value);
+    }
+
     /**
      * @template T of Record
      *

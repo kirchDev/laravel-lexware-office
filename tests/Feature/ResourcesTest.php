@@ -95,7 +95,7 @@ it('iterates pages lazily and keeps the filters on each request', function ($res
     expect(iterator_to_array($iterator))->toHaveCount(4);
     foreach (Http::recorded() as $page => [$request]) {
         parse_str(parse_url($request->url(), PHP_URL_QUERY), $query);
-        expect($query)->toBe(($resource === 'contacts' ? ['name' => 'A & B', 'customer' => 'false'] : ['type' => 'PRODUCT']) + ['page' => (string) $page, 'size' => '2']);
+        expect($query)->toBe(($resource === 'contacts' ? ['name' => 'A &amp; B', 'customer' => 'false'] : ['type' => 'PRODUCT']) + ['page' => (string) $page, 'size' => '2']);
     }
 })->with(['contacts', 'articles']);
 
@@ -160,3 +160,13 @@ it('downloads exact bytes and response headers', function ($accessor, $path) {
         ->and($file->contents)->toBe($bytes)->and($file->contentType)->toBe('application/pdf')
         ->and($file->contentDisposition)->toContain('office.pdf');
 })->with([['files', 'files/'.EXAMPLE_ID], ['invoices', 'invoices/'.EXAMPLE_ID.'/file'], ['quotations', 'quotations/'.EXAMPLE_ID.'/file'], ['creditNotes', 'credit-notes/'.EXAMPLE_ID.'/file']]);
+
+it('encodes HTML characters in contact searches and leaves article filters alone', function ($search, $sent) {
+    $empty = ['number' => 0, 'last' => true, 'content' => []];
+    Http::fakeSequence()->push($empty)->push($empty);
+    LexwareOffice::contacts()->list(name: $search, email: $search)->all();
+    parse_str(parse_url(Http::recorded()->last()[0]->url(), PHP_URL_QUERY), $contacts);
+    LexwareOffice::articles()->list(articleNumber: $search)->all();
+    parse_str(parse_url(Http::recorded()->last()[0]->url(), PHP_URL_QUERY), $articles);
+    expect($contacts)->toMatchArray(['name' => $sent, 'email' => $sent])->and($articles['articleNumber'])->toBe($search);
+})->with([['johnson & partner', 'johnson &amp; partner'], ['a<b>c', 'a&lt;b&gt;c'], ['johnson &amp; partner', 'johnson &amp; partner'], ['Müller "x"', 'Müller "x"']]);
